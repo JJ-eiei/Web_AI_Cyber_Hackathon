@@ -33,14 +33,16 @@ export const footer = {
 //   - สลับลำดับ: ย้ายบรรทัดขึ้น/ลง
 //   - ซ่อนทั้งส่วน: เปลี่ยน show: true เป็น show: false
 //   - nav: คำที่แสดงในเมนูด้านบน (เว้นว่าง "" = ไม่ขึ้นในเมนู)
-//  id ที่ใช้ได้: concept, tracks, timeline, benefits, criteria, sponsors, register
+//  id ที่ใช้ได้: concept, tracks, brief, timeline, benefits, criteria, faq, sponsors, register
 // ------------------------------------------------------------
 export const sections = [
   { id: "concept", show: true, nav: "โจทย์" },
   { id: "tracks", show: true, nav: "สายการแข่งขัน" },
+  { id: "brief", show: true, nav: "ใครสมัครได้" },
   { id: "timeline", show: true, nav: "กำหนดการ" },
   { id: "benefits", show: true, nav: "รางวัล" },
   { id: "criteria", show: true, nav: "เกณฑ์ตัดสิน" },
+  { id: "faq", show: true, nav: "FAQ" },
   { id: "sponsors", show: true, nav: "" },
   { id: "register", show: true, nav: "" },
 ];

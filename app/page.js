@@ -2,9 +2,11 @@ import SiteNav from "@/components/SiteNav";
 import Hero from "@/components/Hero";
 import Concept from "@/components/Concept";
 import Tracks from "@/components/Tracks";
+import Brief from "@/components/Brief";
 import Timeline from "@/components/Timeline";
 import Benefits from "@/components/Benefits";
 import Criteria from "@/components/Criteria";
+import Faq from "@/components/Faq";
 import Sponsors from "@/components/Sponsors";
 import Register from "@/components/Register";
 import Footer from "@/components/Footer";
@@ -16,9 +18,11 @@ import { arr, str } from "@/lib/safe";
 const REGISTRY = {
   concept: Concept,
   tracks: Tracks,
+  brief: Brief,
   timeline: Timeline,
   benefits: Benefits,
   criteria: Criteria,
+  faq: Faq,
   sponsors: Sponsors,
   register: Register,
 };

@@ -20,7 +20,7 @@ export default function Register() {
           <Countdown target={str(register?.deadlineISO)} units={u} closedText={str(register?.closedText) || "ปิดรับสมัครแล้ว"} />
           {register?.teamSize ? (
             <p className="register__info">
-              {str(register.teamLabel)} {str(register.teamSize)}
+              {str(register.teamLabel)} {str(register.teamSize)} {str(register.teamNote)}
             </p>
           ) : null}
           {register?.button ? (

@@ -8,8 +8,9 @@ export const register = {
   deadlineLabel: "ปิดรับสมัครอีก",
   deadline: "[วันที่ปิดรับสมัคร]",
   deadlineISO: "",
-  teamLabel: "จำนวนสมาชิกต่อทีม",
-  teamSize: "[จำนวน]",
+  teamLabel: "ทีมละ",
+  teamSize: "2–3 คน",
+  teamNote: "ไม่จำเป็นต้องมาจากโรงเรียนเดียวกัน · ไม่มีค่าใช้จ่าย", // เว้นว่างได้
   button: "สมัครที่ [ลิงก์ลงทะเบียน]",
   closedText: "ปิดรับสมัครแล้ว",
   units: ["วัน", "ชั่วโมง", "นาที", "วินาที"],
