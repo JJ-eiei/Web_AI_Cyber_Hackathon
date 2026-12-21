@@ -1,13 +1,46 @@
 import { timeline } from "@/content";
-import { arr, str, toneAt } from "@/lib/safe";
+import { arr, str } from "@/lib/safe";
 import Lines from "./Lines";
-import StageStatus from "./StageStatus";
+import Rich from "./Rich";
+import SectionHead from "./SectionHead";
+import Agenda from "./Agenda";
 
-export default function Timeline() {
-  const stages = arr(timeline?.stages);
-  if (stages.length === 0) return null;
+// ทำข้อมูลแต่ละด่านให้เป็นค่าธรรมดาที่ปลอดภัย (ด่านที่ไม่มี title จะถูกข้าม)
+function normalize(stages, prefix) {
+  let lastGroup = "";
+  const rows = [];
+  stages.forEach((s, i) => {
+    const title = str(s.title).trim();
+    if (!title) return;
+    const group = str(s.group).trim();
+    const showGroup = group !== "" && group !== lastGroup;
+    if (group) lastGroup = group;
+    const n = Number(s.step);
+    const step = Number.isFinite(n) && n > 0 ? Math.round(n) : i + 1;
+    const phase = str(s.phase).trim();
+    rows.push({
+      title,
+      text: str(s.text),
+      date: str(s.date),
+      place: str(s.place),
+      group: showGroup ? group : "",
+      kicker: phase ? `${prefix} ${step}` : "",
+      phase,
+      start: str(s.start),
+      end: str(s.end),
+    });
+  });
+  return rows;
+}
+
+export default function Timeline({ num, label }) {
+  const prefix = str(timeline?.phasePrefix) || "Kill Chain";
+  const rows = normalize(arr(timeline?.stages), prefix);
+  if (rows.length === 0) return null;
+  const labels = { live: "กำลังดำเนินการ", done: "ผ่านไปแล้ว", ...(timeline?.labels || {}) };
   return (
-    <section id="timeline" className="wrap section">
+    <section id="timeline" className="wrap section agenda-sec">
+      <SectionHead num={num} label={label} />
       <div className="head-row">
         <h2 className="disp h2" data-reveal>
           <Lines text={timeline?.heading} />
@@ -18,28 +51,12 @@ export default function Timeline() {
           </p>
         ) : null}
       </div>
-      <ol className="stairs" style={{ "--n": stages.length }}>
-        {stages.map((s, i) => {
-          const last = i === stages.length - 1 && stages.length > 1;
-          return (
-            <li key={i} className={`stage stage--${toneAt(s.tone, i)}`} data-reveal style={{ "--i": i, "--step": i }}>
-              <div className="stage__top">
-                <span className="disp stage__name">{str(s.stage)}</span>
-                {s.uid ? <span className={`stage__uid${last ? " stage__uid--root" : ""}`}>uid: {str(s.uid)}</span> : null}
-              </div>
-              <div className="stage__body">
-                {s.kicker ? <div className="disp stage__kicker">{str(s.kicker)}</div> : null}
-                <h3 className="disp stage__title">{str(s.title)}</h3>
-                {s.text ? <p className="stage__text">{str(s.text)}</p> : null}
-                {s.date ? <div className="disp stage__date">{str(s.date)}</div> : null}
-                {s.place ? <div className="stage__place">{str(s.place)}</div> : null}
-                <StageStatus start={str(s.start)} end={str(s.end)} />
-              </div>
-            </li>
-          );
-        })}
-      </ol>
-      {timeline?.note ? <p className="fineprint">{str(timeline.note)}</p> : null}
+      <Agenda stages={rows} labels={{ live: str(labels.live), done: str(labels.done) }} />
+      {timeline?.note ? (
+        <p className="fineprint">
+          <Rich text={timeline.note} />
+        </p>
+      ) : null}
     </section>
   );
 }

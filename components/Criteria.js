@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { criteria } from "@/content";
 import { str } from "@/lib/safe";
 import Lines from "./Lines";
+import SectionHead from "./SectionHead";
 
 // รอบเลขคู่ = โทนม่วง, รอบเลขคี่ = โทนน้ำเงิน; ช่องที่น้ำหนักมากจะเข้มกว่า
 function rowsOf(round) {
@@ -12,7 +13,7 @@ function rowsOf(round) {
   );
 }
 
-export default function Criteria() {
+export default function Criteria({ num, label }) {
   const rounds = (Array.isArray(criteria?.rounds) ? criteria.rounds : []).filter((r) => rowsOf(r).length > 0);
   const [idx, setIdx] = useState(0);
   const [seen, setSeen] = useState(false);
@@ -64,6 +65,7 @@ export default function Criteria() {
 
   return (
     <section id="criteria" className="wrap section">
+      <SectionHead num={num} label={label} />
       {criteria?.heading ? (
         <h2 className="disp h2" data-reveal>
           <Lines text={criteria.heading} />

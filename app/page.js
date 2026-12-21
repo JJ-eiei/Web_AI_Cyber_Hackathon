@@ -35,18 +35,21 @@ export default function Home() {
     seen.add(s.id);
     return true;
   });
-  const links = active
+  // เลขหัวข้อเรียงตามลำดับที่เปิดอยู่ (ส่วน register ไม่มีเลข)
+  let n = 0;
+  const numbered = active.map((s) => ({ ...s, num: s.id === "register" ? 0 : ++n }));
+  const links = numbered
     .filter((s) => str(s.nav).trim())
-    .map((s) => ({ href: `#${s.id}`, label: s.nav }));
+    .map((s) => ({ href: `#${s.id}`, label: s.nav, num: s.num }));
 
   return (
     <>
       <SiteNav links={links} registerUrl={site?.registerUrl || "#register"} logo={site?.logo} brand={str(nav?.brand)} button={str(nav?.button)} />
       <main>
         <Hero />
-        {active.map((s) => {
+        {numbered.map((s) => {
           const Section = REGISTRY[s.id];
-          return <Section key={s.id} />;
+          return <Section key={s.id} num={s.num} label={str(s.label)} />;
         })}
       </main>
       <Footer />

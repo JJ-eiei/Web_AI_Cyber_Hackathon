@@ -1,5 +1,6 @@
 import { sponsors } from "@/content";
 import { arr, oneOf, str } from "@/lib/safe";
+import SectionHead from "./SectionHead";
 
 function Cell({ item }) {
   const name = str(item.name);
@@ -19,7 +20,7 @@ function Cell({ item }) {
   return <div className={className}>{inner}</div>;
 }
 
-export default function Sponsors() {
+export default function Sponsors({ num, label }) {
   const tiers = arr(sponsors?.tiers)
     .map((t) => ({ ...t, items: arr(t.items) }))
     .filter((t) => t.items.length > 0);
@@ -27,6 +28,7 @@ export default function Sponsors() {
 
   return (
     <section id="sponsors" className="wrap section">
+      <SectionHead num={num} label={label} />
       {sponsors?.heading ? (
         <h2 className="disp h2" data-reveal>
           {str(sponsors.heading)}

@@ -2,12 +2,14 @@ import { faq } from "@/content";
 import { arr, str, toneAt } from "@/lib/safe";
 import Lines from "./Lines";
 import Rich from "./Rich";
+import SectionHead from "./SectionHead";
 
-export default function Faq() {
+export default function Faq({ num, label }) {
   const groups = arr(faq?.groups).filter((g) => arr(g.items).length > 0);
   if (groups.length === 0) return null;
   return (
     <section id="faq" className="wrap section faq">
+      <SectionHead num={num} label={label} />
       <div className="faq__grid">
         <div className="faq__side" data-reveal>
           {faq?.heading ? (

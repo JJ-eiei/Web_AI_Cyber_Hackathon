@@ -33,16 +33,18 @@ export const footer = {
 //   - สลับลำดับ: ย้ายบรรทัดขึ้น/ลง
 //   - ซ่อนทั้งส่วน: เปลี่ยน show: true เป็น show: false
 //   - nav: คำที่แสดงในเมนูด้านบน (เว้นว่าง "" = ไม่ขึ้นในเมนู)
+//   - label: ชื่อภาษาอังกฤษข้างเลขหัวข้อ เช่น "01 Challenge" (เว้นว่าง "" = แสดงแต่เลข)
+//   เลขหัวข้อ 01, 02, ... เรียงให้เองตามลำดับที่เปิดอยู่ ย้าย/ซ่อนส่วนแล้วเลขปรับตามเอง
 //  id ที่ใช้ได้: concept, tracks, brief, timeline, benefits, criteria, faq, sponsors, register
 // ------------------------------------------------------------
 export const sections = [
-  { id: "concept", show: true, nav: "โจทย์" },
-  { id: "tracks", show: true, nav: "สายการแข่งขัน" },
-  { id: "brief", show: true, nav: "ใครสมัครได้" },
-  { id: "timeline", show: true, nav: "กำหนดการ" },
-  { id: "benefits", show: true, nav: "รางวัล" },
-  { id: "criteria", show: true, nav: "เกณฑ์ตัดสิน" },
-  { id: "faq", show: true, nav: "FAQ" },
-  { id: "sponsors", show: true, nav: "" },
-  { id: "register", show: true, nav: "" },
+  { id: "concept", show: true, nav: "โจทย์", label: "Challenge" },
+  { id: "tracks", show: true, nav: "Track", label: "Track" },
+  { id: "brief", show: true, nav: "ใครสมัครได้", label: "Eligibility" },
+  { id: "timeline", show: true, nav: "กำหนดการ", label: "Agenda" },
+  { id: "benefits", show: true, nav: "รางวัล", label: "Prizes" },
+  { id: "criteria", show: true, nav: "เกณฑ์ตัดสิน", label: "Judging" },
+  { id: "faq", show: true, nav: "FAQ", label: "FAQ" },
+  { id: "sponsors", show: true, nav: "", label: "Sponsors" },
+  { id: "register", show: true, nav: "", label: "" },
 ];

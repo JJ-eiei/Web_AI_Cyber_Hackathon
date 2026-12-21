@@ -1,6 +1,7 @@
 import { site, hero } from "@/content";
 import { arr, str } from "@/lib/safe";
 import Lines from "./Lines";
+import BinaryRain from "./BinaryRain";
 
 export default function Hero() {
   const facts = arr(hero?.facts);
@@ -10,6 +11,9 @@ export default function Hero() {
         <span className="hero__red" />
         <span className="hero__blue" />
         <span className="hero__purple" />
+        <span className="tx tx--halftone" />
+        <span className="tx tx--contour" />
+        <BinaryRain color="--lavender" />
       </div>
       <div className="hero__inner">
         <div className="hero__labels disp">

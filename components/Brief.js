@@ -1,8 +1,9 @@
 import { brief } from "@/content";
 import { arr, str } from "@/lib/safe";
 import Rich from "./Rich";
+import SectionHead from "./SectionHead";
 
-export default function Brief() {
+export default function Brief({ num, label }) {
   const days = arr(brief?.days);
   const span = arr(brief?.span);
   const rules = arr(brief?.rules?.items);
@@ -18,6 +19,7 @@ export default function Brief() {
 
   return (
     <section id="brief" className="wrap section brief">
+      <SectionHead num={num} label={label} />
       {brief?.heading ? (
         <h2 className="disp h2 brief__h" data-reveal>
           {str(brief.heading)}

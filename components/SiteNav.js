@@ -53,6 +53,7 @@ export default function SiteNav({ links, registerUrl, logo, brand, button }) {
               className="nav__link disp"
               aria-current={active === l.href.slice(1) ? "true" : undefined}
             >
+              {l.num ? <span className="nav__num">{String(l.num).padStart(2, "0")}</span> : null}
               {l.label}
             </a>
           ))}
